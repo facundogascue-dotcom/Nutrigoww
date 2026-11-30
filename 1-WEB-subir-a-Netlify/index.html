@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nutrigoww | Suplementos</title>
+<meta name="description" content="Suplementos deportivos de las mejores marcas.">
+<meta name="theme-color" content="#121417">
+<script>try{var t=localStorage.getItem("ngw_tema");if(t==="claro"||t==="negro")document.documentElement.dataset.tema=t}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="nutrigoww | Suplementos">
+<meta property="og:description" content="Suplementos deportivos de las mejores marcas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121417'/%3E%3Ctext x='32' y='47' font-size='44' font-weight='700' text-anchor='middle' fill='%23FF6B2C' font-family='Arial Narrow,Arial,sans-serif'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Diseño: estilos.css · Programación: app.js · Configuración: config.js -->
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a href="#" class="skip" id="skip">Saltar al contenido</a>
+
+<div class="ann" id="ann" hidden></div>
+<header class="top">
+  <div class="wrap bar">
+    <div class="lc">
+      <button class="icon menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      <nav class="main" id="nav" aria-label="Principal"></nav>
+    </div>
+    <a class="logo" href="#/" id="logo">nutrigoww</a>
+    <div class="hr">
+      <button class="icon" id="searchBtn" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <a class="cartbtn admbtn" href="#/admin" id="admBtn" aria-label="Administrador"><span class="lg">Administrador</span><span class="sm">Admin</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span></a>
+      <button class="cartbtn" id="openCart" type="button" aria-label="Abrir carrito" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8" stroke-linecap="round"/></svg><span class="lbl">Carrito</span><b id="count">0</b></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"><div class="load">Cargando…</div></main>
+
+<footer class="site" id="sitefoot"></footer>
+
+<div class="mm" id="mm" aria-hidden="true">
+  <div class="mt"><span class="logo" id="mlogo"></span><button class="x" id="mclose" type="button" aria-label="Cerrar menú">×</button></div>
+  <nav id="mnav" aria-label="Menú"></nav>
+  <div class="mf" id="mf"></div>
+</div>
+
+<div class="so" id="so" role="dialog" aria-label="Buscar" aria-hidden="true">
+  <div class="wrap">
+    <form class="sf" id="sform" role="search"><input id="sinput" type="search" placeholder="Buscar proteínas, marcas…" autocomplete="off" aria-label="Buscar"><button class="x" id="sclose" type="button" aria-label="Cerrar búsqueda">×</button></form>
+    <div class="sres" id="sres"></div>
+  </div>
+</div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <header><h2>Tu pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></header>
+  <div class="dscroll">
+    <div class="ffree" id="ffree" hidden><p id="ffreeTxt"></p><span class="fbar"><i id="ffreeBar"></i></span></div>
+    <div class="items" id="items"></div>
+    <div class="ckf" id="ckf" hidden>
+      <fieldset class="ent" id="ent">
+        <legend>¿Cómo lo recibís?</legend>
+        <div class="entopts">
+          <label class="eopt" id="eoRet"><input type="radio" name="ent" value="retiro"><span><b>Retiro</b><small id="eoRetTxt"></small></span></label>
+          <label class="eopt" id="eoEnv"><input type="radio" name="ent" value="envio"><span><b>Envío a domicilio</b><small id="eoEnvTxt"></small></span></label>
+        </div>
+        <!-- datos del cliente: con retiro se piden nombre, apellido y celular; con envío, además DNI, email y dirección -->
+        <div class="envf" id="envForm" data-mode="" hidden>
+          <p class="envf-t" id="envTitle">Datos para el envío</p>
+          <div class="envg">
+            <label class="cn">Nombre *<input id="e_nom" type="text" autocomplete="given-name" maxlength="40"></label>
+            <label class="cn">Apellido *<input id="e_ape" type="text" autocomplete="family-name" maxlength="40"></label>
+            <label class="cn" id="telWrap">Celular *<input id="e_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 223 555-1234" maxlength="25"></label>
+            <label class="cn env-only">DNI *<input id="e_dni" type="text" inputmode="numeric" placeholder="Sin puntos" maxlength="12"></label>
+            <label class="cn wide env-only">Email *<input id="e_mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@mail.com" maxlength="80"></label>
+            <label class="cn wide env-only">Calle *<input id="e_calle" type="text" autocomplete="address-line1" placeholder="Ej: Av. Colón" maxlength="80"></label>
+            <label class="cn env-only">Número *<input id="e_num" type="text" inputmode="numeric" placeholder="Ej: 1234" maxlength="10"></label>
+            <label class="cn env-only"><span>Piso / depto <small>(opcional)</small></span><input id="e_piso" type="text" autocomplete="address-line2" placeholder="Ej: 3° B" maxlength="20"></label>
+            <label class="cn wide env-only"><span>Aclaraciones <small>(opcional)</small></span><textarea id="e_acl" rows="2" maxlength="200" placeholder="Ej: edificio con portero, timbre, barrio, entre calles"></textarea></label>
+          </div>
+          <p class="envnote" id="envNote"></p>
+          <label class="chk sm"><input type="checkbox" id="e_save" checked> Guardar mis datos en este dispositivo para la próxima compra</label>
+        </div>
+      </fieldset>
+      <label class="cn" id="cnWrap">Tu nombre (opcional)<input id="cname" type="text" autocomplete="name" placeholder="Para identificar tu pedido" maxlength="60"></label>
+      <p class="payline" id="cartpay" hidden></p>
+    </div>
+  </div>
+  <footer>
+    <div class="sum" id="sum"></div>
+    <p class="ckerr" id="entErr" role="alert" hidden></p>
+    <button class="btn" id="checkout" type="button" title="Elegís cómo pagar y se abre WhatsApp con tu pedido" aria-label="Comprar: elegís cómo pagar y se abre WhatsApp con tu pedido">Comprar</button>
+    <button class="more" id="keep" type="button" style="background:none;border:0;padding:6px;cursor:pointer">Seguir comprando</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<button class="aibtn" id="aiBtn" type="button" aria-label="Abrir el asistente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Asistente</span></button>
+<aside class="aip" id="aiPanel" aria-label="Asistente" aria-hidden="true">
+  <header><div><strong id="aiName">Asistente</strong><small>Recomendaciones con nuestro catálogo</small></div><button class="x" id="aiClose" type="button" aria-label="Cerrar el asistente">×</button></header>
+  <div class="aimsgs" id="aiMsgs" aria-live="polite"></div>
+  <div class="aisug" id="aiSug"></div>
+  <form class="aiform" id="aiForm"><input id="aiInput" type="text" placeholder="Ej: quiero ganar masa muscular" autocomplete="off" maxlength="400" aria-label="Tu consulta"><button class="btn" type="submit">Enviar</button></form>
+  <p class="aidisc">Orientativo. No reemplaza la consulta con un profesional de la salud.</p>
+</aside>
+<!-- chat del pedido: se abre con «Comprar», pregunta cómo pagar, muestra el alias y abre WhatsApp -->
+<aside class="pchat" id="payChat" role="dialog" aria-modal="true" aria-labelledby="pcName" aria-hidden="true">
+  <header><span class="pcav" id="pcAv" aria-hidden="true">N</span><div><strong id="pcName">nutrigoww</strong><small>Último paso: elegí cómo pagar</small></div><button class="x" id="pcClose" type="button" aria-label="Volver al carrito">×</button></header>
+  <div class="aimsgs" id="pcMsgs" aria-live="polite"></div>
+  <div class="pcacts" id="pcActs"></div>
+</aside>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

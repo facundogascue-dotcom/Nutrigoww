@@ -1,0 +1,19 @@
+# Configuración de Netlify para nutrigoww. La usa el CLI al publicar desde esta carpeta:
+#   netlify deploy --prod --no-build --site nutrigoww
+# Se publica solo la carpeta 1-WEB-subir-a-Netlify (Code.gs y el resto del proyecto nunca se suben).
+[build]
+  publish = "1-WEB-subir-a-Netlify"
+
+# Funciones de Netlify (cada archivo de la carpeta dice su dirección en «config.path»):
+#   /api/datos      copia rápida de los datos de la tienda: 3-NETLIFY-datos-rapidos/datos.mjs
+#   /api/whatsapp   bot de WhatsApp: 3-NETLIFY-datos-rapidos/whatsapp.mjs, que carga 4-BOT-WHATSAPP/bot.mjs
+#                   (sus claves van en las variables de entorno de Netlify, nunca acá: ver 4-BOT-WHATSAPP/LEEME-BOT-WHATSAPP.txt)
+[functions]
+  directory = "3-NETLIFY-datos-rapidos"
+
+# El CLI sube una copia de esta configuración junto con la página: que no se pueda ver desde afuera.
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
